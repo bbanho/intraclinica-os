@@ -1,0 +1,25 @@
+name: bluebuild
+on:
+  schedule:
+    - cron: "00 06 * * *" # Compila automaticamente toda madrugada
+  push:
+    paths-ignore:
+      - "**.md"
+  workflow_dispatch: # Permite compilar com um clique
+jobs:
+  bluebuild:
+    name: Build Custom Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Build and push Image
+        uses: blue-build/github-action@v1.6
+        with:
+          recipe: recipe.yml
+          registry_token: ${{ github.token }}
+          pr_event_number: ${{ github.event.number }}

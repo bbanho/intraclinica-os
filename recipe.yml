@@ -1,0 +1,24 @@
+name: intraclinica-os
+description: Sistema Operacional Oficial da Equipe Intraclinica (Baseado no Bluefin-DX)
+
+base-image: ghcr.io/ublue-os/bluefin-dx
+image-version: latest
+
+modules:
+  # Instala pacotes padrão (RPM) que não vêm no Bluefin
+  - type: rpm-ostree
+    install:
+      - nodejs
+      - npm
+      - stow # Utilitário para gerenciar dotfiles, caso você prefira ao Chezmoi
+      - htop
+
+  # Roda scripts de terminal durante a compilação no GitHub
+  - type: script
+    scripts:
+      - setup-opencode.sh
+
+  # Copia os arquivos da pasta 'config/files' direto para a raiz do SO
+  - type: files
+    files:
+      - usr: /usr
