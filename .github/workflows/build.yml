@@ -21,5 +21,6 @@ jobs:
         uses: blue-build/github-action@v1.6
         with:
           recipe: recipe.yml
+          no_sign: true
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
